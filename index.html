@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ável 360° | Por dentro de tudo que nos conecta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=nohemi@300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 
+    ================================================================
+    COMO EDITAR ESTA PÁGINA (DICAS):
+    ================================================================
+    1. IMAGEM DE FUNDO (TOPO): Procure por ".hero" no CSS (linha ~165) e troque a URL.
+    2. LINKS DO MENU: Procure por "<ul class="nav-links">" (linha ~662).
+    3. TEXTOS: Basta procurar o texto desejado e substituir entre as tags (ex: <h1>Texto</h1>).
+    4. CORES: Altere as variáveis no ":root" (linha ~13).
+    ================================================================
+    -->
+    <style>
+        :root {
+            /* CORES PRINCIPAIS */
+            --primary: #1dc076; /* Verde Ável */
+            --bg: #171717;      /* Fundo Escuro */
+            --card-bg: #1f1f1f; /* Fundo dos Cards */
+            --text: #ffffff;    /* Cor do Texto */
+            --text-muted: #a0a0a0; /* Texto Cinza */
+            --accent-orange: #f27d26; /* Laranja de Destaque */
+            
+            /* FONTES */
+            --font-title: 'Nohemi', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: var(--font-body);
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: var(--font-title);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(23, 23, 23, 0.4);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 5px;
+        }
+
+        .nav-item:hover > a {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--card-bg);
+            min-width: 220px;
+            padding: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+
+        .dropdown li a:hover {
+            background: rgba(29, 192, 118, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            height: 48vh;
+            /* >>> TROQUE A IMAGEM DO HEADER (BANNER DO TOPO) AQUI: Substitua a URL abaixo <<< */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://i.imgur.com/2kJFbHM.jpeg');
+            background-size: cover;
+            background-position: bottom center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(29, 192, 118, 0.3), 0 0 20px rgba(29, 192, 118, 0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-title .underline {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            transition: 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(29, 192, 118, 0.1);
+        }
+
+        .service-card i {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Pillars (Differenciais) */
+        .pillars-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .pillar-item {
+            text-align: center;
+            cursor: pointer;
+            width: 250px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pillar-item:hover {
+            background: rgba(29, 192, 118, 0.05);
+            border-color: var(--primary);
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(29, 192, 118, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            transition: 0.3s;
+        }
+
+        .pillar-item:hover .pillar-icon {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .pillar-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .pillar-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pillar-item.active .pillar-desc {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Counters */
+        .counters-section {
+            background: #121212;
+            padding: 80px 0;
+        }
+
+        .counters-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .counter-item h3 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .counter-item p {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        /* Stakeholders */
+        .stakeholders-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stakeholder-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            width: 350px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stakeholder-card.large {
+            width: 400px;
+            padding: 60px 40px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 20px 40px rgba(29, 192, 118, 0.1);
+        }
+
+        .stakeholder-icon {
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .stakeholder-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(29, 192, 118, 0.2);
+        }
+
+        .stakeholder-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .stakeholder-card .quote {
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .stakeholder-card .desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Focus 2026 */
+        .focus-section {
+            background: linear-gradient(to bottom, #171717, #0a0a0a);
+        }
+
+        .focus-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .focus-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .focus-header p {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .focus-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .focus-item i {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .focus-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .focus-item strong {
+            color: var(--primary);
+        }
+
+        .focus-footer {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Flywheel */
+        .flywheel-section {
+            background: #0a0a0a;
+            overflow: hidden;
+        }
+
+        .flywheel-container {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flywheel-center {
+            width: 160px;
+            height: 160px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            z-index: 10;
+            box-shadow: 0 0 40px rgba(29, 192, 118, 0.4);
+            text-align: center;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .flywheel-center span {
+            display: none; /* Removed as per request */
+        }
+
+        .flywheel-node {
+            position: absolute;
+            background: var(--card-bg);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .flywheel-node:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(29, 192, 118, 0.3);
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .flywheel-node.highlight {
+            background: var(--accent-orange);
+            color: white;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 20px rgba(242, 125, 38, 0.3);
+        }
+
+        /* Positioning nodes around the circle - balanced radius */
+        .node-1 { top: 15%; left: 50%; }
+        .node-2 { top: 32%; left: 80%; }
+        .node-3 { top: 68%; left: 80%; }
+        .node-4 { top: 85%; left: 50%; }
+        .node-5 { top: 68%; left: 20%; }
+        .node-6 { top: 32%; left: 20%; }
+
+        .flywheel-arrow {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(29, 192, 118, 0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: #0a0a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback-container h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 0 0 20px 20px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                gap: 10px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-item {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .nav-item .dropdown {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                background: transparent;
+                padding: 0 0 0 20px;
+                display: none;
+            }
+            .nav-item.active .dropdown {
+                display: block;
+            }
+            .mobile-menu-btn { display: block; }
+            .hero { height: 42vh; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .flywheel-container { width: 350px; height: 350px; }
+            .flywheel-node { font-size: 0.65rem; padding: 6px 12px; }
+            .stakeholder-card, .stakeholder-card.large { width: 100%; }
+        }
+
+        @media (max-width: 600px) {
+            .hero { height: 36vh; }
+            .hero-content h1 { font-size: 2.8rem; letter-spacing: -1px; }
+            .hero-content p { font-size: 1.1rem; }
+            .counter-item h3 { font-size: 2.5rem; }
+            .flywheel-container { width: 280px; height: 280px; }
+            .flywheel-center { width: 100px; height: 100px; font-size: 1rem; }
+            .flywheel-node { font-size: 0.6rem; padding: 4px 8px; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- LOGO -->
+                <div class="logo">
+                    <i data-lucide="layers"></i> Ável 360°
+                </div>
+                <!-- MENU DE NAVEGAÇÃO -->
+                <ul class="nav-links">
+                    <!-- LINK: Início -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio">Início</a></li>
+                    <!-- DROPDOWN: Ável Academy -->
+                    <li class="nav-item">
+                        <a href="https://avelacademy.lovable.app/">Ável Academy <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://avelacademy.lovable.app/">Treinamentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/programas-de-desenvolvimento">Programas de Desenvolvimento</a></li>
+                        </ul>
+                    </li>
+                    <!-- LINK: Nossos Ritos -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/ritos">Nossos Ritos</a></li>
+                    <!-- LINK: Carreira -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#carreira">Carreira</a></li>
+                    <!-- LINK: Contatos -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/contatos-importantes">Contatos Importantes</a></li>
+                    <!-- DROPDOWN: Onboarding -->
+                    <li class="nav-item">
+                        <a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Onboarding no Grupo <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Quem Somos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Nossos Negócios</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Indicação de Novos Talentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Conectável</a></li>
+                        </ul>
+                    </li>
+                    <!-- LINK: Eventos -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#eventos">Eventos Institucionais</a></li>
+                </ul>
+                <!-- BOTÃO MENU MOBILE -->
+                <button class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <!-- SEÇÃO HERO (BANNER PRINCIPAL) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Ável 360°</h1>
+            <p>Por dentro de tudo que nos conecta</p>
+        </div>
+    </section>
+
+    <!-- Pillars -->
+    <section id="pilares" style="background: #121212;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Pilares</h2>
+                <p style="color: var(--text-muted);">Clique nos ícones para conhecer nossa cultura</p>
+                <div class="underline"></div>
+            </div>
+            <div class="pillars-container">
+                <div class="pillar-item" onclick="togglePillar(this)">
+                    <div class="pillar-icon"><i data-lucide="users"></i></div>
+                    <div class="pillar-title">Colaboração e Empreendedorismo</div>
+                    <div class="pillar-desc">"Eu empreendo e colaboro com a estratégia Ável"</div>
+                </div>
+                <div class="pillar-item" onclick="togglePillar(this)">
+                    <div class="pillar-icon"><i data-lucide="shield-check"></i></div>
+                    <div class="pillar-title">Respeito e Transparência</div>
+                    <div class="pillar-desc">"Eu forneço e recebo feedback de maneira respeitosa e sou firme com os problemas"</div>
+                </div>
+                <div class="pillar-item" onclick="togglePillar(this)">
+                    <div class="pillar-icon"><i data-lucide="trending-up"></i></div>
+                    <div class="pillar-title">Foco no Cliente e Excelência</div>
+                    <div class="pillar-desc">"Eu busco ser o melhor no que faço e entrego o melhor para o cliente"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counters -->
+    <section id="ambicao" class="counters-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ambição 2030</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="counters-grid">
+                <div class="counter-item">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p>Bilhões sob custódia</p>
+                </div>
+                <div class="counter-item">
+                    <h3 class="counter" data-target="250">0</h3>
+                    <p>Clientes Atendidos</p>
+                </div>
+                <div class="counter-item">
+                    <h3 class="counter" data-target="1500">0</h3>
+                    <p>Advisors Parceiros</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stakeholders -->
+    <section id="rede" class="container">
+        <div class="section-title">
+            <h2>Nossa Rede</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="stakeholders-grid">
+            <div class="stakeholder-card">
+                <div class="stakeholder-icon"><i data-lucide="user-check" size="48"></i></div>
+                <h3>Clientes</h3>
+                <p class="quote">"O advisor financeiro de confiança para realizar meus objetivos"</p>
+                <p class="desc">"Vim pela rentabilidade, fiquei pela experiência"</p>
+            </div>
+            <div class="stakeholder-card large">
+                <div class="stakeholder-icon"><i data-lucide="user" size="64"></i></div>
+                <h3>Advisors</h3>
+                <p class="quote">"A casa dos melhores: Para quem quer empreender e crescer."</p>
+                <p class="desc">"Tenho a melhor infraestrutura para meu negócio de advisory"</p>
+            </div>
+            <div class="stakeholder-card">
+                <div class="stakeholder-icon"><i data-lucide="handshake" size="48"></i></div>
+                <h3>Parceiros</h3>
+                <p class="quote">"O canal preferido para distribuir soluções financeiras, com escala e longo prazo"</p>
+                <p class="desc">"A Ável entrega resultados impressionantes"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus 2026 -->
+    <section id="foco" class="focus-section">
+        <div class="container">
+            <div class="focus-header">
+                <h2>Foco 2026</h2>
+                <p>"Crescimento lucrativo virá do core bem executado, com atendimento superior mensurável e sinergia operacional real"</p>
+            </div>
+            <div class="focus-grid">
+                <div class="focus-item">
+                    <i data-lucide="filter" size="40"></i>
+                    <p><strong>Funil de Aquisição</strong> eficiente e integrado com visão do todo</p>
+                </div>
+                <div class="focus-item">
+                    <i data-lucide="star" size="40"></i>
+                    <p><strong>Jornada do Atendimento Superior</strong> definida com Financial Planning e Onboarding</p>
+                </div>
+                <div class="focus-item">
+                    <i data-lucide="pie-chart" size="40"></i>
+                    <p><strong>Qualidade na Receita</strong> com Enquadramento e Diversificação</p>
+                </div>
+            </div>
+            <div class="focus-footer">
+                <i data-lucide="cpu" size="24"></i>
+                <span>Com o apoio de formação, gestão, governança e tecnologia</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flywheel -->
+    <section id="flywheel" class="flywheel-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Flywheel Ambição 2030</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="flywheel-container">
+                <div class="flywheel-center">
+                    GROWTH
+                </div>
+                <div class="flywheel-circle"></div>
+                
+                <div class="flywheel-node highlight node-1">Atendimento Superior</div>
+                <div class="flywheel-node node-2">+ Clientes Satisfeitos</div>
+                <div class="flywheel-node node-3">Ganho de Escala</div>
+                <div class="flywheel-node node-4">+ Produtos e Serviços</div>
+                <div class="flywheel-node node-5">Estrutura Completa</div>
+                <div class="flywheel-node node-6">Advisors Qualificados</div>
+
+                <!-- Arrows aligned to the cycle - balanced positions to avoid overlap -->
+                <div style="position: absolute; top: 18%; left: 75%; transform: rotate(35deg); opacity: 0.6; color: var(--primary);"><i data-lucide="arrow-right"></i></div>
+                <div style="position: absolute; top: 50%; left: 92%; transform: rotate(90deg); opacity: 0.6; color: var(--primary);"><i data-lucide="arrow-right"></i></div>
+                <div style="position: absolute; top: 82%; left: 75%; transform: rotate(145deg); opacity: 0.6; color: var(--primary);"><i data-lucide="arrow-right"></i></div>
+                <div style="position: absolute; top: 82%; left: 25%; transform: rotate(215deg); opacity: 0.6; color: var(--primary);"><i data-lucide="arrow-right"></i></div>
+                <div style="position: absolute; top: 50%; left: 8%; transform: rotate(270deg); opacity: 0.6; color: var(--primary);"><i data-lucide="arrow-right"></i></div>
+                <div style="position: absolute; top: 18%; left: 25%; transform: rotate(325deg); opacity: 0.6; color: var(--primary);"><i data-lucide="arrow-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-container">
+                <h2>Você tem alguma sugestão para o Ável 360°?</h2>
+                <a href="https://wa.me/5551995778328" target="_blank" class="btn-whatsapp">
+                    <i data-lucide="message-circle"></i> Falar com Comunicação Interna
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Grupo Ável</div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/avel.me/?hl=pt-br" target="_blank" class="social-btn">Instagram Ável</a>
+                    <a href="https://www.instagram.com/avelcarreiras/" target="_blank" class="social-btn">Instagram Ável Carreiras</a>
+                    <a href="https://www.youtube.com/channel/UCTgsvmB6heOo27SRwg3yBYA" target="_blank" class="social-btn">Youtube</a>
+                    <a href="https://www.linkedin.com/company/grupoavel/?originalSubdomain=br" target="_blank" class="social-btn">Linkedin</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Grupo Ável. Todos os direitos reservados. Ável 360° - Por dentro de tudo que nos conecta.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle on mobile
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            if (item.querySelector('.dropdown')) {
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+
+        // Pillar Interaction
+        function togglePillar(element) {
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.pillar-item').forEach(item => item.classList.remove('active'));
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const duration = 3000; // 3 seconds total duration
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const startTime = performance.now();
+
+                const updateCount = (currentTime) => {
+                    const elapsedTime = currentTime - startTime;
+                    const progress = Math.min(elapsedTime / duration, 1);
+                    
+                    // Easing function (easeOutExpo)
+                    const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                    
+                    const currentVal = Math.floor(easeProgress * target);
+
+                    if (target === 100) {
+                        counter.innerText = currentVal + ' bi';
+                    } else if (target === 250) {
+                        counter.innerText = currentVal + 'k';
+                    } else if (target === 1500) {
+                        counter.innerText = currentVal.toLocaleString('pt-BR');
+                    } else {
+                        counter.innerText = currentVal;
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        // Final values to ensure precision
+                        if (target === 100) counter.innerText = '100 bi';
+                        if (target === 250) counter.innerText = '250k';
+                        if (target === 1500) counter.innerText = '1.500';
+                    }
+                };
+                requestAnimationFrame(updateCount);
+            });
+        };
+
+        // Intersection Observer for Counters
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    startCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const countersSection = document.querySelector('.counters-section');
+        if (countersSection) observer.observe(countersSection);
+    </script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programas de Desenvolvimento | Ável 360°</title>
+    
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=nohemi@300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 
+    ================================================================
+    COMO EDITAR ESTA PÁGINA (DICAS):
+    ================================================================
+    1. IMAGEM DE FUNDO (TOPO): Procure por ".hero" no CSS (linha ~160) e troque a URL.
+    2. IMAGENS DOS PROGRAMAS: Procure por "background-image: url" dentro da seção de programas.
+    3. TEXTOS E TÍTULOS: Procure pelas tags <h3> (Títulos) e <p> (Descrições).
+    4. LINKS DO MENU: Procure por "<ul class="nav-links">" (linha ~408).
+    ================================================================
+    -->
+    <style>
+        :root {
+            /* CORES PRINCIPAIS */
+            --primary: #1dc076; /* Verde Ável */
+            --bg: #171717;      /* Fundo Escuro */
+            --card-bg: #1f1f1f; /* Fundo dos Cards */
+            --text: #ffffff;    /* Cor do Texto */
+            --text-muted: #a0a0a0; /* Texto Cinza */
+            --accent-orange: #f27d26; /* Laranja de Destaque */
+            
+            /* FONTES */
+            --font-title: 'Nohemi', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(23, 23, 23, 0.4);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 5px;
+        }
+
+        .nav-item:hover > a {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--card-bg);
+            min-width: 220px;
+            padding: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+
+        .dropdown li a:hover {
+            background: rgba(29, 192, 118, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            height: 48vh;
+            /* >>> TROQUE A IMAGEM DE HEADER (BANNER DO TOPO) AQUI: Substitua a URL abaixo <<< */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://i.imgur.com/VZPxWuJ.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(29, 192, 118, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: #fff;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Programas Section */
+        .programas-section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .underline {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+        }
+
+        /* Blocos de Programa */
+        .programa-block {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 100px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+        }
+
+        .programa-block:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(29, 192, 118, 0.05);
+        }
+
+        .programa-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .programa-image {
+            flex: 1;
+            min-width: 300px;
+            aspect-ratio: 16/9;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s;
+        }
+
+        .programa-block:hover .programa-image {
+            transform: scale(1.05);
+        }
+
+        .programa-content {
+            flex: 1;
+        }
+
+        .programa-content h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .programa-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-avel {
+            display: inline-block;
+            padding: 14px 35px;
+            background: rgba(29, 192, 118, 0.05);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-avel:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(29, 192, 118, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(29, 192, 118, 0.2);
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: #0a0a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback-container h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 0 0 20px 20px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                gap: 10px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-item {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .nav-item .dropdown {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                background: transparent;
+                padding: 0 0 0 20px;
+                display: none;
+            }
+            .nav-item.active .dropdown {
+                display: block;
+            }
+            .mobile-menu-btn { display: block; }
+            .hero { height: 42vh; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .programa-block, .programa-block:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+                padding: 30px;
+            }
+            .programa-image {
+                width: 100%;
+            }
+            .programa-content h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero { height: 36vh; }
+            .hero-content h1 { font-size: 2.5rem; letter-spacing: -1px; }
+            .hero-content p { font-size: 1.1rem; }
+            .section-header h2 { font-size: 2rem; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- LOGO -->
+                <div class="logo">
+                    <i data-lucide="layers"></i> Ável 360°
+                </div>
+                <!-- MENU DE NAVEGAÇÃO -->
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio">Início</a></li>
+                    <!-- DROPDOWN: Ável Academy -->
+                    <li class="nav-item">
+                        <a href="https://avelacademy.lovable.app/">Ável Academy <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://avelacademy.lovable.app/">Treinamentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/programas-de-desenvolvimento">Programas de Desenvolvimento</a></li>
+                        </ul>
+                    </li>
+                    <!-- LINK: Nossos Ritos -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/ritos">Nossos Ritos</a></li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#carreira">Carreira</a></li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/contatos-importantes">Contatos Importantes</a></li>
+                    <!-- DROPDOWN: Onboarding -->
+                    <li class="nav-item">
+                        <a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Onboarding no Grupo <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Quem Somos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Nossos Negócios</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Indicação de Novos Talentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Conectável</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#eventos">Eventos Institucionais</a></li>
+                </ul>
+                <!-- BOTÃO MENU MOBILE -->
+                <button class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Desenvolvimento</h1>
+            <p>Programas de desenvolvimento do Grupo Ável</p>
+        </div>
+    </section>
+
+    <!-- PROGRAMAS SECTION -->
+    <section class="programas-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Programas</h2>
+                <div class="underline"></div>
+            </div>
+
+            <!-- BLOCO 1: PAD -->
+            <div class="programa-block">
+                <!-- >>> TROQUE A IMAGEM DO PROGRAMA PAD AQUI: Substitua a URL dentro de url('...') <<< -->
+                <div class="programa-image" style="background-image: url('https://picsum.photos/seed/pad/800/450')"></div>
+                <div class="programa-content">
+                    <!-- TÍTULO -->
+                    <h3>PAD</h3>
+                    <!-- SUBTÍTULO EM BRANCO -->
+                    <p style="color: #fff; margin-bottom: 10px; font-weight: 600; font-size: 1.1rem;">Programa de avaliação e desenvolvimento de desempenho</p>
+                    <!-- DESCRIÇÃO -->
+                    <p>O PAD é um programa de desenvolvimento trimestral em que os participantes, ao longo dos encontros com Darlan Ribeiro, desenvolvem um projeto com aplicação prática na empresa, unindo aprendizado, visão estratégica e geração de impacto.</p>
+                </div>
+            </div>
+
+            <!-- BLOCO 2: Liderável -->
+            <div class="programa-block">
+                <!-- >>> TROQUE A IMAGEM DO PROGRAMA LIDERÁVEL AQUI: Substitua a URL dentro de url('...') <<< -->
+                <div class="programa-image" style="background-image: url('https://i.imgur.com/Q6hNdCc.png')"></div>
+                <div class="programa-content">
+                    <!-- TÍTULO -->
+                    <h3>Liderável</h3>
+                    <!-- SUBTÍTULO EM BRANCO -->
+                    <p style="color: #fff; margin-bottom: 10px; font-weight: 600; font-size: 1.1rem;">Desenvolvendo os Líderes do Amanhã</p>
+                    <!-- DESCRIÇÃO -->
+                    <p>Programa que ocorre semanal voltado à formação de lideranças, com foco em prover ferramentas para potencializar a gestão de pessoas e resultados, além de padronizar práticas para ganho de escala.</p>
+                </div>
+            </div>
+
+            <!-- BLOCO 3: Academia Private -->
+            <div class="programa-block">
+                <!-- >>> TROQUE A IMAGEM DO PROGRAMA ACADEMIA PRIVATE AQUI: Substitua a URL dentro de url('...') <<< -->
+                <div class="programa-image" style="background-image: url('https://i.ibb.co/sSTyGhk/Whats-App-Image-2026-03-18-at-18-19-37.jpg')"></div>
+                <div class="programa-content">
+                    <!-- TÍTULO -->
+                    <h3>Academia Private</h3>
+                    <!-- SUBTÍTULO EM BRANCO -->
+                    <p style="color: #fff; margin-bottom: 10px; font-weight: 600; font-size: 1.1rem;">Atendimento superior</p>
+                    <!-- DESCRIÇÃO -->
+                    <p>Imersão de especialização técnica e comercial no segmento Private, realizada na XP em São Paulo, com profissionais de destaque do mercado, focada no domínio de ferramentas e no desenvolvimento do mindset necessário para um atendimento de excelência a clientes de alta renda.</p>
+                </div>
+            </div>
+
+            <!-- BLOCO 4: Mentoria Private -->
+            <div class="programa-block">
+                <!-- >>> TROQUE A IMAGEM DO PROGRAMA MENTORIA PRIVATE AQUI: Substitua a URL dentro de url('...') <<< -->
+                <div class="programa-image" style="background-image: url('https://i.ibb.co/Gvc3ffHz/Capturar.png'); background-position: top;"></div>
+                <div class="programa-content">
+                    <!-- TÍTULO -->
+                    <h3>Mentoria Private</h3>
+                    <!-- SUBTÍTULO EM BRANCO -->
+                    <p style="color: #fff; margin-bottom: 10px; font-weight: 600; font-size: 1.1rem;">com Rodolpho Cepas</p>
+                    <!-- DESCRIÇÃO -->
+                    <p>Acesso direto à experiência de quem construiu história no mercado. Uma mentoria exclusiva para refinamento de tese de investimento e relacionamento private.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-container">
+                <h2>Você tem alguma sugestão para o Ável 360°?</h2>
+                <a href="https://wa.me/5551995778328" target="_blank" class="btn-whatsapp">
+                    <i data-lucide="message-circle"></i> Falar com Comunicação Interna
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Grupo Ável</div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/avel.me/?hl=pt-br" target="_blank" class="social-btn">Instagram Ável</a>
+                    <a href="https://www.instagram.com/avelcarreiras/" target="_blank" class="social-btn">Instagram Ável Carreiras</a>
+                    <a href="https://www.youtube.com/channel/UCTgsvmB6heOo27SRwg3yBYA" target="_blank" class="social-btn">Youtube</a>
+                    <a href="https://www.linkedin.com/company/grupoavel/?originalSubdomain=br" target="_blank" class="social-btn">Linkedin</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Grupo Ável. Todos os direitos reservados. Ável 360° - Por dentro de tudo que nos conecta.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle on mobile
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            if (item.querySelector('.dropdown')) {
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

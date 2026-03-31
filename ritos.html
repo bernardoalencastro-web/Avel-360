@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Ritos | Ável 360°</title>
+    
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=nohemi@300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 
+    ================================================================
+    SEÇÃO DE CONFIGURAÇÕES (EDITE AQUI)
+    ================================================================
+    Para trocar uma imagem ou link, basta substituir o endereço entre aspas.
+    Dica: Use Ctrl+F para buscar o nome do rito e encontrar o link rápido.
+    -->
+    <!-- 
+    ================================================================
+    COMO EDITAR ESTA PÁGINA (DICAS):
+    ================================================================
+    1. IMAGEM DE FUNDO (TOPO): Procure por ".hero" no CSS (linha ~230) ou na CONFIG (linha ~28).
+    2. RITOS (CARDS): Edite diretamente na seção "CONFIG" no topo do código (linha ~23).
+    3. LINKS DO MENU: Procure por "<ul class="nav-links">" (linha ~434).
+    ================================================================
+    -->
+    <script>
+        const CONFIG = {
+            // HERO (Topo da página)
+            hero: {
+                titulo: "Nossos Ritos",
+                subtitulo: "A Cultura Ável em Movimento",
+                /* >>> TROQUE A IMAGEM DE HEADER (BANNER DO TOPO) AQUI: Substitua a URL abaixo <<< */
+                imagemFundo: "https://i.imgur.com/2kJFbHM.jpeg" 
+            },
+
+            // LISTA DE RITOS (Cards) - Edite aqui para trocar textos e imagens dos cards
+            ritos: [
+                {
+                    id: "rito-1",
+                    titulo: "All Aboard",
+                    descricao: "O All Aboard é um rito que mantém a liderança conectada à realidade da empresa. Um espaço de escuta ativa, troca genuína e construção coletiva, onde o CEO ouve o time, capta insights e reforça que na Ável todas as vozes importam.",
+                    /* >>> TROQUE A IMAGEM DO RITO ALL HANDS AQUI <<< */
+                    imagem: "https://i.ibb.co/hRbj9dRq/Capturar.png", 
+                    posicaoImagem: "center",
+                    textoBotao: "Saiba Mais",
+                    detalhes: "<p>O All Aboard é um momento de conexão direta entre a liderança e todo o time. Diferente de uma reunião convencional, o foco aqui é a <strong>escuta ativa</strong>.</p><ul><li><strong>Periodicidade:</strong> Mensal</li><li><strong>Objetivo:</strong> Alinhamento estratégico e coleta de feedbacks diretos.</li><li><strong>Como funciona:</strong> O CEO apresenta os principais indicadores e visões de futuro, abrindo espaço para que qualquer colaborador possa fazer perguntas, sugerir melhorias ou compartilhar insights sobre o dia a dia da operação.</li></ul>"
+                },
+                {
+                    id: "rito-2",
+                    titulo: "Almoço dos campeões",
+                    descricao: "Um momento dedicado a reconhecer, de forma próxima e genuína, quem se destacou pelos seus resultados e consistência. Mais do que um almoço, é uma valorização do esforço, da entrega e do impacto gerado, onde a performance ganha visibilidade.",
+                    /* >>> TROQUE A IMAGEM DO RITO WEEKLY MEETING AQUI <<< */
+                    imagem: "https://i.ibb.co/JwTkZ8WB/Relat-rio-Almo-o-dos-Campe-es-40.png", 
+                    posicaoImagem: "97%",
+                    textoBotao: "Saiba Mais",
+                    detalhes: "<p>O Almoço dos campeões da Assessoria acontece mensalmente, já o de Alocação e Planejamento ocorre com base nos resultados trimestrais.</p><ul><li><strong>Periodicidade:</strong> Mensal/Trimestral</li><li><strong>Objetivo:</strong> Reconhecer os advisors pelos resultados alcançados</li><li><strong>Como funciona:</strong> Os Assessores são escolhidos com base na Captação mensal e percentual de saúde do cliente, os assessores são convidados para um almoço exclusivo com os nossos CEOs. Os Advisors de planejamento e alocação são escolhidos de acordo.........</li></ul>"
+                },
+                {
+                    id: "rito-3",
+                    titulo: "Open House",
+                    descricao: "Este Rito permite que a gente receba aqui, na Ável, aqueles que estão nos bastidores da nossa trajetória, convidando nossos familiares para conhecer o lugar onde vivemos uma parte dos nossos dias. Um momento para ele se sentir ainda mais parte do que você constrói aqui.",
+                    /* >>> TROQUE A IMAGEM DO RITO FEEDBACK 360 AQUI <<< */
+                    imagem: "https://i.ibb.co/SwtfsktP/Capturar.png", 
+                    textoBotao: "Saiba Mais",
+                    detalhes: "<p>O melhor presente é mostrar de perto o quanto eles fazem parte de tudo isso.</p><ul><li><strong>Periodicidade:</strong> Próximo de datas comemorativas como dia dos pais, dia das crianças e dia das ma~es.</li><li><strong>Objetivo:</strong> Aproximar as pessoas que são importantes para nós da nossa jornada profissional.</li><li><strong>Como funciona:</strong> Uma visita guiada à empresa, em que os parentes são recebidos, conhecem o ambiente de trabalho, interagem com lideranças e acompanham de perto a rotina e as conquistas, encerrando com um momento de celebração.</li></ul>"
+                },
+                {
+                    id: "rito-4",
+                    titulo: "Papo de Líder",
+                    descricao: "Um encontro com os líderes da Assessoria, focada em capacitação, alinhamento e trocas estratégicas.",
+                    /* >>> TROQUE A IMAGEM DO RITO HAPPY HOUR AQUI <<< */
+                    imagem: "https://i.ibb.co/4n1jgzNf/Capturar.png", 
+                    textoBotao: "Saiba Mais",
+                    detalhes: "<p>O Papo de Líder é o espaço dedicado ao desenvolvimento e fortalecimento das lideranças da Assessoria.</p><ul><li><strong>Periodicidade:</strong> Mensal</li><li><strong>Objetivo:</strong> Promover capacitação, alinhamento estratégico e conexão entre os líderes.</li><li><strong>Como funciona:</strong> Um encontro estruturado para compartilhar direcionamentos, desenvolver competências de liderança, discutir desafios reais da operação e estimular a troca de experiências entre os participantes.</li></ul>"
+                },
+                {
+                    id: "rito-5",
+                    titulo: "Onboarding",
+                    descricao: "Boas-vindas aos novos talentos, apresentando nossa história, valores e o jeito Ável de ser.",
+                    /* >>> TROQUE A IMAGEM DO RITO ONBOARDING AQUI <<< */
+                    imagem: "https://i.ibb.co/Z1291gvs/Template-PPT-Onboarding-SDRs-1.png", 
+                    textoBotao: "Saiba Mais",
+                    detalhes: "<p>O Onboarding é a porta de entrada para o Grupo Ável.</p><ul><li><strong>Periodicidade:</strong> Na primeira segunda feira do mês</li><li><strong>Objetivo:</strong> Integrar o novo profissionl à cultura e aos processos da empresa.</li><li><strong>Como funciona:</strong> Uma jornada de imersão onde o novo integrante conhece a história da empresa, nossos valores fundamentais, as ferramentas de trabalho e as pessoas de cada área.</li></ul>"
+                },
+                {
+                    id: "rito-6",
+                    titulo: "All Hands - Consórcios",
+                    descricao: "Um encontro com a ponta para compartilhar resultados, direcionamentos e fortalecer a visão coletiva do negócio",
+                    /* >>> TROQUE A IMAGEM DO RITO TREINAMENTOS AQUI <<< */
+                    imagem: "https://picsum.photos/seed/training/800/450", 
+                    linkBotao: "https://avelacademy.lovable.app/",
+                    textoBotao: "Saiba Mais",
+                    detalhes: "<p>O All Hands Consórcios é o momento de reunir o time para dar visibilidade ao desempenho do negócio e reforçar os próximos passos da operação.</p><ul><li><strong>Periodicidade:</strong> Trimestral</li><li><strong>Objetivo:</strong> Garantir transparência sobre resultados, alinhar prioridades e fortalecer o senso de pertencimento ao negócio.</li><li><strong>Como funciona:</strong>  Um encontro que apresenta indicadores, reconhece destaques, compartilha direcionamentos estratégicos e conecta todos à evolução e aos objetivos da área de Consórcios.</li></ul>"
+                }
+            ]
+        };
+    </script>
+
+    <style>
+        :root {
+            --primary: #1dc076;
+            --bg: #171717;
+            --card-bg: #1f1f1f;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent-orange: #f27d26;
+            --font-title: 'Nohemi', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(23, 23, 23, 0.4);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 5px;
+        }
+
+        .nav-item:hover > a {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--card-bg);
+            min-width: 220px;
+            padding: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+
+        .dropdown li a:hover {
+            background: rgba(29, 192, 118, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            height: 48vh;
+            background-size: cover;
+            background-position: bottom center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(29, 192, 118, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: #fff;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Grid de Ritos */
+        .ritos-section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .underline {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+        }
+
+        .ritos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .rito-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .rito-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(29, 192, 118, 0.1);
+        }
+
+        .rito-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .rito-card:hover .rito-image {
+            transform: scale(1.05);
+        }
+
+        .rito-info {
+            padding: 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            align-items: flex-start;
+            background: var(--card-bg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .rito-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-transform: uppercase;
+            min-height: 4.5rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            line-height: 1.1;
+        }
+
+        .rito-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            flex-grow: 1;
+            min-height: 7rem;
+        }
+
+        .btn-rito {
+            display: inline-block;
+            padding: 14px 30px;
+            background: rgba(29, 192, 118, 0.05);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-self: center;
+        }
+
+        .btn-rito:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(29, 192, 118, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 0 0 20px 20px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                gap: 10px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-item {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .nav-item .dropdown {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                background: transparent;
+                padding: 0 0 0 20px;
+                display: none;
+            }
+            .nav-item.active .dropdown {
+                display: block;
+            }
+            .mobile-menu-btn { display: block; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .hero { height: 42vh; }
+        }
+
+        @media (max-width: 600px) {
+            .hero { height: 36vh; }
+            .hero-content h1 { font-size: 2.8rem; letter-spacing: -1px; }
+            .hero-content p { font-size: 1.1rem; }
+            .ritos-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 2rem; }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .modal-header .underline {
+            margin: 0 !important;
+        }
+
+        .modal-body {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .modal-body ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+
+        .modal-body li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: #0a0a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback-container h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(29, 192, 118, 0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Header -->
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- LOGO -->
+                <div class="logo">
+                    <i data-lucide="layers"></i> Ável 360°
+                </div>
+                <!-- MENU DE NAVEGAÇÃO -->
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio">Início</a></li>
+                    <!-- DROPDOWN: Ável Academy -->
+                    <li class="nav-item">
+                        <a href="https://avelacademy.lovable.app/">Ável Academy <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://avelacademy.lovable.app/">Treinamentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/programas-de-desenvolvimento">Programas de Desenvolvimento</a></li>
+                        </ul>
+                    </li>
+                    <!-- LINK: Nossos Ritos -->
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/ritos">Nossos Ritos</a></li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#carreira">Carreira</a></li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/contatos-importantes">Contatos Importantes</a></li>
+                    <!-- DROPDOWN: Onboarding -->
+                    <li class="nav-item">
+                        <a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Onboarding no Grupo <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Quem Somos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Nossos Negócios</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Indicação de Novos Talentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Conectável</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#eventos">Eventos Institucionais</a></li>
+                </ul>
+                <!-- BOTÃO MENU MOBILE -->
+                <button class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero-bg">
+        <div class="hero-content">
+            <h1 id="hero-title"></h1>
+            <p id="hero-subtitle"></p>
+        </div>
+    </section>
+
+    <!-- RITOS GRID -->
+    <section class="ritos-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Conheça nossos Ritos</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="ritos-grid" id="ritos-container">
+                <!-- Os cards serão inseridos aqui via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i data-lucide="x" style="width: 32px; height: 32px;"></i>
+            </button>
+            <div class="modal-header">
+                <h2 id="modal-title">Título do Rito</h2>
+                <div class="underline" style="margin: 0;"></div>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Conteúdo inserido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-container">
+                <h2>Você tem alguma sugestão para o Ável 360°?</h2>
+                <a href="https://wa.me/5551995778328" target="_blank" class="btn-whatsapp">
+                    <i data-lucide="message-circle"></i> Falar com Comunicação Interna
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Grupo Ável</div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/avel.me/?hl=pt-br" target="_blank" class="social-btn">Instagram Ável</a>
+                    <a href="https://www.instagram.com/avelcarreiras/" target="_blank" class="social-btn">Instagram Ável Carreiras</a>
+                    <a href="https://www.youtube.com/channel/UCTgsvmB6heOo27SRwg3yBYA" target="_blank" class="social-btn">Youtube</a>
+                    <a href="https://www.linkedin.com/company/grupoavel/?originalSubdomain=br" target="_blank" class="social-btn">Linkedin</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Grupo Ável. Todos os direitos reservados. Ável 360° - Por dentro de tudo que nos conecta.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle on mobile
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            if (item.querySelector('.dropdown')) {
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+
+        // Função para carregar os dados da CONFIG
+        function loadPage() {
+            // Carregar Hero
+            document.getElementById('hero-title').innerText = CONFIG.hero.titulo;
+            document.getElementById('hero-subtitle').innerText = CONFIG.hero.subtitulo;
+            document.getElementById('hero-bg').style.backgroundImage = `url('${CONFIG.hero.imagemFundo}')`;
+
+            // Carregar Cards
+            const container = document.getElementById('ritos-container');
+            CONFIG.ritos.forEach(rito => {
+                const card = document.createElement('div');
+                card.className = 'rito-card';
+                
+                // Determina se o botão abre modal ou link externo
+                const isExternal = rito.linkBotao && rito.linkBotao !== '#';
+                const buttonHtml = rito.textoBotao ? `
+                    <a href="${isExternal ? rito.linkBotao : 'javascript:void(0)'}" 
+                       class="btn-rito" 
+                       ${!isExternal ? `onclick="openModal('${rito.id}')"` : 'target="_blank"'}>
+                        ${rito.textoBotao}
+                    </a>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="rito-image" style="background-image: url('${rito.imagem}'); background-position: ${rito.posicaoImagem || 'center'};"></div>
+                    <div class="rito-info">
+                        <h3>${rito.titulo}</h3>
+                        <p>${rito.descricao}</p>
+                        ${buttonHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Inicializar ícones se necessário
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Funções do Modal
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalClose = document.getElementById('modal-close');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(ritoId) {
+            const rito = CONFIG.ritos.find(r => r.id === ritoId);
+            if (!rito) return;
+
+            modalTitle.innerText = rito.titulo;
+            modalBody.innerHTML = rito.detalhes || '<p>Mais informações em breve.</p>';
+            
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Trava o scroll do fundo
+            
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Destrava o scroll
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        
+        // Fecha ao clicar fora do conteúdo
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // Fecha com a tecla Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Iniciar carregamento
+        window.onload = loadPage;
+    </script>
+
+</body>
+</html>

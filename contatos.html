@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatos Importantes - Ável 360°</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #1dc076;
+            --primary-dark: #15a363;
+            --bg: #0a0a0a;
+            --card-bg: #171717;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-title: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(23, 23, 23, 0.4);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 5px;
+        }
+
+        .nav-item:hover > a {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--card-bg);
+            min-width: 220px;
+            padding: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+
+        .dropdown li a:hover {
+            background: rgba(29, 192, 118, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://i.ibb.co/JwTkZ8WB/Relat-rio-Almo-o-dos-Campe-es-40.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .underline {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+        }
+
+        /* Contacts Grid */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(29, 192, 118, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(29, 192, 118, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-contact {
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-contact:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Groups Section */
+        .groups-section {
+            background: #0f0f0f;
+        }
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .group-card {
+            background: var(--bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s;
+        }
+
+        .group-card:hover {
+            border-color: var(--primary);
+            background: rgba(29, 192, 118, 0.05);
+        }
+
+        .group-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .group-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .group-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: #0a0a0a;
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback-container h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 100px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(29, 192, 118, 0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 0 0 20px 20px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                gap: 10px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-item {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .nav-item .dropdown {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                background: transparent;
+                padding: 0 0 0 20px;
+                display: none;
+            }
+            .nav-item.active .dropdown {
+                display: block;
+            }
+            .mobile-menu-btn { display: block; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i data-lucide="layers"></i> Ável 360°
+                </div>
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio">Início</a></li>
+                    <li class="nav-item">
+                        <a href="https://avelacademy.lovable.app/">Ável Academy <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://avelacademy.lovable.app/">Treinamentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/programas-de-desenvolvimento">Programas de Desenvolvimento</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/ritos">Nossos Ritos</a></li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#carreira">Carreira</a></li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/contatos-importantes">Contatos Importantes</a></li>
+                    <li class="nav-item">
+                        <a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Onboarding no Grupo <i data-lucide="chevron-down" style="width: 14px; display: inline;"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Quem Somos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Nossos Negócios</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Indicação de Novos Talentos</a></li>
+                            <li><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#onboarding">Conectável</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="https://sites.google.com/avel.me/repositoriogestaopessoas/in%C3%ADcio#eventos">Eventos Institucionais</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Contatos Importantes</h1>
+            <p>Tudo o que você precisa para se conectar com as áreas do Grupo Ável.</p>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="container">
+        <div class="section-header">
+            <h2>Nossos Departamentos</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="contacts-grid">
+            <!-- Comunicação Interna -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="message-square" size="32"></i></div>
+                <h3>Comunicação Interna</h3>
+                <p>Dúvidas sobre o Ável 360°, sugestões de pauta, comunicados oficiais e suporte à cultura.</p>
+                <a href="https://wa.me/5551995778328" target="_blank" class="btn-contact">Falar no WhatsApp</a>
+            </div>
+            <!-- TI -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="monitor" size="32"></i></div>
+                <h3>TI</h3>
+                <p>Suporte técnico, infraestrutura, acessos, e-mails e problemas com hardware ou software.</p>
+                <a href="#" class="btn-contact">Falar com TI</a>
+            </div>
+            <!-- Tech -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="code" size="32"></i></div>
+                <h3>Tech</h3>
+                <p>Desenvolvimento de produtos, sistemas internos, bugs em plataformas e novas funcionalidades.</p>
+                <a href="#" class="btn-contact">Falar com Tech</a>
+            </div>
+            <!-- DP -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="users" size="32"></i></div>
+                <h3>DP</h3>
+                <p>Folha de pagamento, benefícios, férias e questões relacionadas ao seu contrato de trabalho.</p>
+                <a href="#" class="btn-contact">Falar com DP</a>
+            </div>
+            <!-- Jurídico -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="scale" size="32"></i></div>
+                <h3>Jurídico</h3>
+                <p>Suporte em contratos, compliance, dúvidas regulatórias e orientações legais da empresa.</p>
+                <a href="#" class="btn-contact">Falar com Jurídico</a>
+            </div>
+            <!-- Financeiro -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="dollar-sign" size="32"></i></div>
+                <h3>Financeiro</h3>
+                <p>Reembolsos, pagamentos de fornecedores, notas fiscais e prestação de contas.</p>
+                <a href="#" class="btn-contact">Falar com Financeiro</a>
+            </div>
+            <!-- RH -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="heart-handshake" size="32"></i></div>
+                <h3>RH</h3>
+                <p>Gestão de talentos, desenvolvimento humano, clima organizacional e suporte ao colaborador.</p>
+                <a href="#" class="btn-contact">Falar com RH</a>
+            </div>
+            <!-- Infra -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="building-2" size="32"></i></div>
+                <h3>Infra</h3>
+                <p>Manutenção predial, facilities, gestão do espaço físico e suprimentos de escritório.</p>
+                <a href="#" class="btn-contact">Falar com Infra</a>
+            </div>
+            <!-- Eventos -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="calendar-days" size="32"></i></div>
+                <h3>Eventos</h3>
+                <p>Organização de ritos institucionais, celebrações, workshops e eventos externos.</p>
+                <a href="#" class="btn-contact">Falar com Eventos</a>
+            </div>
+            <!-- Compliance -->
+            <div class="contact-card">
+                <div class="contact-icon"><i data-lucide="shield-check" size="32"></i></div>
+                <h3>Compliance</h3>
+                <p>Garantia de conformidade regulatória, ética, integridade e boas práticas corporativas.</p>
+                <a href="#" class="btn-contact">Falar com Compliance</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Groups Section -->
+    <section class="groups-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Grupos e Canais Oficiais</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="groups-grid">
+                <!-- Grupo de Avisos -->
+                <a href="#" target="_blank" class="group-card">
+                    <div class="group-icon"><i data-lucide="megaphone" size="24"></i></div>
+                    <div class="group-info">
+                        <h4>Grupo de Avisos</h4>
+                        <p>Fique por dentro de todos os comunicados oficiais em tempo real.</p>
+                    </div>
+                </a>
+                <!-- Grupo de Reconhecimentos -->
+                <a href="#" target="_blank" class="group-card">
+                    <div class="group-icon"><i data-lucide="trophy" size="24"></i></div>
+                    <div class="group-info">
+                        <h4>Grupo de Reconhecimentos</h4>
+                        <p>Onde celebramos as conquistas e os destaques do nosso time.</p>
+                    </div>
+                </a>
+                <!-- Grupo Brique Ável -->
+                <a href="#" target="_blank" class="group-card">
+                    <div class="group-icon"><i data-lucide="shopping-bag" size="24"></i></div>
+                    <div class="group-info">
+                        <h4>Grupo Brique Ável</h4>
+                        <p>Espaço para desapegos, trocas e vendas entre colaboradores.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-container">
+                <h2>Você tem alguma sugestão para o Ável 360°?</h2>
+                <a href="https://wa.me/5551995778328" target="_blank" class="btn-whatsapp">
+                    <i data-lucide="message-circle"></i> Falar com Comunicação Interna
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Grupo Ável</div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/avel.me/?hl=pt-br" target="_blank" class="social-btn">Instagram Ável</a>
+                    <a href="https://www.instagram.com/avelcarreiras/" target="_blank" class="social-btn">Instagram Ável Carreiras</a>
+                    <a href="https://www.youtube.com/channel/UCTgsvmB6heOo27SRwg3yBYA" target="_blank" class="social-btn">Youtube</a>
+                    <a href="https://www.linkedin.com/company/grupoavel/?originalSubdomain=br" target="_blank" class="social-btn">Linkedin</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Grupo Ável. Todos os direitos reservados. Ável 360° - Por dentro de tudo que nos conecta.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle on mobile
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            if (item.querySelector('.dropdown')) {
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
